@@ -16,6 +16,30 @@ const styles = {
   'Lo-fi 慢拍':['gentle lo-fi folk, relaxed downtempo beat','muted guitar, soft tape texture, brushed percussion']
 };
 const moods = {'溫暖懷念':'warm, nostalgic, tender','明亮期待':'hopeful, bright, quietly uplifting','安靜思念':'intimate, reflective, wistful','自在歡喜':'joyful, easygoing, gently playful','淡淡不捨':'bittersweet, delicate, heartfelt'};
+// Translation and reading aids are intentionally marked as approximations.
+// Japanese uses kana + Hepburn; Korean uses Hangul + Revised Romanization.
+const languageGuide = {
+  '天光':['daybreak','夜明け','yoake','새벽','saebyeok','tʰien˨˦ kɔŋ˨˦','tiān guāng','ㄊㄧㄢ ㄍㄨㄤ','/tʰjɛn˥ kʊŋ˥/'],
+  '星仔':['little star','小さな星','chiisana hoshi','작은 별','jageun byeol','sen˨˦ e˩','xīng zi','ㄒㄧㄥ ㄗˇ','/ɕiŋ˥ tsɿ˨˩˦/'],
+  '山風':['mountain breeze','山風','yamakaze','산바람','sanbaram','san˨˦ fuŋ˨˦','shān fēng','ㄕㄢ ㄈㄥ','/ʂan˥ fɤŋ˥/'],
+  '落水':['rain','雨が降る','ame ga furu','비가 오다','biga oda','lok˩ sui˩','xià yǔ','ㄒㄧㄚˋ ㄩˇ','/ɕja˥˩ y˨˩˦/'],
+  '花開':['flowers bloom','花が咲く','hana ga saku','꽃이 피다','kkochi pida','fa˨˦ kʰoi˨˦','huā kāi','ㄏㄨㄚ ㄎㄞ','/xwa˥ kʰaɪ˥/'],
+  '溪水':['stream water','渓流の水','keiryū no mizu','시냇물','sinaenmul','kʰai˨˦ sui˩','xī shuǐ','ㄒㄧ ㄕㄨㄟˇ','/ɕi˥ ʂweɪ˨˩˦/'],
+  '日頭':['sun','太陽','taiyō','태양','taeyang','ŋit˩ tʰeu˧','tài yáng','ㄊㄞˋ ㄧㄤˊ','/tʰaɪ˥˩ jaŋ˧˥/'],
+  '月光光':['bright moonlight','明るい月','akarui tsuki','밝은 달빛','balgeun dalbit','ŋiet˩ kɔŋ˨˦ kɔŋ˨˦','míngliàng de yuèguāng','ㄇㄧㄥˊ ㄌㄧㄤˋ ㄉㄜ˙ ㄩㄝˋ ㄍㄨㄤ','/miŋ˧˥ ljɑŋ˥˩ tə yɛ˥˩ kwaŋ˥/'],
+  '想你':['miss you','あなたが恋しい','anata ga koishii','네가 보고 싶어','nega bogo sipeo','sioŋ˩ ŋi˧','xiǎng nǐ','ㄒㄧㄤˇ ㄋㄧˇ','/ɕjaŋ˨˩˦ ni˨˩˦/'],
+  '心肝':['dear heart','大切な人','taisetsu na hito','소중한 사람','sojunghan saram','sim˨˦ kon˨˦','xīn gān','ㄒㄧㄣ ㄍㄢ','/ɕin˥ kan˥/'],
+  '毋使愁':['don’t worry','心配しないで','shinpai shinaide','걱정하지 마','geokjeonghaji ma','m˧ sii˩ seu˧','bú yòng chóu','ㄅㄨˊ ㄩㄥˋ ㄔㄡˊ','/pu˧˥ jʊŋ˥˩ ʈʂʰoʊ˧˥/'],
+  '歡喜':['happy','うれしい','ureshii','기쁘다','gippeuda','fon˨˦ hi˩','kuài lè','ㄎㄨㄞˋ ㄌㄜˋ','/kʰwaɪ˥˩ lə˥˩/'],
+  '惜別':['farewell with affection','別れを惜しむ','wakare o oshimu','아쉬운 작별','aswiun jakbyeol','sia˩ pʰiet˩','zhēnxī biélí','ㄓㄣ ㄒㄧ ㄅㄧㄝˊ ㄌㄧˊ','/ʈʂən˥ ɕi˥ pjɛ˧˥ li˧˥/'],
+  '屋下':['at home','家の中','ie no naka','집 안','jib an','vuk˩ ha˨˦','jiā lǐ','ㄐㄧㄚ ㄌㄧˇ','/tɕja˥ li˨˩˦/'],
+  '食飯':['eat a meal','ご飯を食べる','gohan o taberu','밥을 먹다','babeul meokda','sit˩ fan˩','chī fàn','ㄔ ㄈㄢˋ','/ʈʂʰɻ̩˥ fan˥˩/'],
+  '行路':['walk along the road','道を歩く','michi o aruku','길을 걷다','gireul geotda','haŋ˧ lu˩','zǒu lù','ㄗㄡˇ ㄌㄨˋ','/tsoʊ˨˩˦ lu˥˩/'],
+  '煮茶':['brew tea','お茶をいれる','ocha o ireru','차를 끓이다','chareul kkeurida','zu˩ tsʰa˧','zhǔ chá','ㄓㄨˇ ㄔㄚˊ','/ʈʂu˨˩˦ ʈʂʰa˧˥/'],
+  '老屋':['old house','古い家','furui ie','오래된 집','oraedoen jib','lo˨˦ vuk˩','lǎo fángzi','ㄌㄠˇ ㄈㄤˊ ㄗ˙','/laʊ˨˩˦ fɑŋ˧˥ tsɿ/'],
+  '山歌':['mountain folk song','山歌','sanka','산노래','sannorae','san˨˦ ko˨˦','shān gē','ㄕㄢ ㄍㄜ','/ʂan˥ kɤ˥/'],
+  '弦仔聲':['string instrument sound','弦楽器の音','gen gakki no oto','현악기 소리','hyeonakgi sori','hien˧ e˩ sɑŋ˨˦','xián yuè shēng','ㄒㄧㄢˊ ㄩㄝˋ ㄕㄥ','/ɕjɛn˧˥ ɥɛ˥˩ ʂɤŋ˥/']
+};
 
 function toast(message) {
   const el = $('#toast'); el.textContent = message; el.classList.add('show');
@@ -25,12 +49,12 @@ function renderPhrases() {
   const query = $('#search').value.trim().toLocaleLowerCase();
   const accent = $('#accent-filter').value, category = $('#category-filter').value;
   const filtered = state.phrases.filter(p => {
-    const haystack = [p.hakka,p.roman,p.mandarin,p.category,p.meaning,p.note,...p.tags].join(' ').toLocaleLowerCase();
+    const haystack = [p.hakka,p.roman,p.mandarin,p.category,p.meaning,p.note,...p.tags,...(languageGuide[p.hakka] || [])].join(' ').toLocaleLowerCase();
     return haystack.includes(query) && (accent === 'all' || p.roman.includes(accent)) && (category === 'all' || p.category === category);
   });
   const list = $('#phrase-list');
   if (!filtered.length) { list.innerHTML = '<p class="empty-state">找不到符合的詞彙，試試其他關鍵字。</p>'; return; }
-  list.innerHTML = filtered.map(p => `<article class="phrase-card"><div class="phrase-meta"><span>${p.roman.split('：')[0]}腔</span><span class="category-pill">${p.category}</span></div><h3>${p.hakka}</h3><p class="phrase-roman">${p.roman}</p><p class="mandarin">華語｜${p.mandarin}</p><p class="phrase-note">${p.note}</p><p class="phrase-meaning">${p.meaning}</p><div class="card-actions"><button class="small-button" data-copy="${p.id}">複製拼音／詞彙</button><button class="small-button" data-add="${p.id}">帶入創作靈感　＋</button></div></article>`).join('');
+  list.innerHTML = filtered.map(p => { const g=languageGuide[p.hakka] || []; return `<article class="phrase-card"><div class="phrase-meta"><span>${p.roman.split('：')[0]}腔</span><span class="category-pill">${p.category}</span></div><h3>${p.hakka}</h3><p class="phrase-roman">客語拼音｜${p.roman}</p><p class="mandarin">華語｜${p.mandarin}</p><div class="language-grid"><p><b>English</b>${g[0]}</p><p><b>日本語</b>${g[1]}<small>羅馬字近似讀音：${g[2]}</small></p><p><b>한국어</b>${g[3]}<small>羅馬字近似讀音：${g[4]}</small></p></div><div class="romanization"><b>標音補充</b><span>客語 IPA（近似）：${g[5]}</span><span>華語漢語拼音：${g[6]}</span><span>華語注音：${g[7]}</span><span>華語 IPA（近似）：${g[8]}</span></div><p class="phrase-note">${p.note}</p><p class="phrase-meaning">${p.meaning}</p><div class="card-actions"><button class="small-button" data-copy="${p.id}">複製詞彙與多語讀音</button><button class="small-button" data-add="${p.id}">帶入創作靈感　＋</button></div></article>`; }).join('');
 }
 function renderSelected() {
   const el = $('#selected-words');
@@ -74,7 +98,7 @@ async function init() {
   $('#category-filter').addEventListener('change',renderPhrases);
   $('#phrase-list').addEventListener('click',e=>{
     const copyButton=e.target.closest('[data-copy]'), addButton=e.target.closest('[data-add]');
-    if(copyButton){const p=state.phrases.find(x=>x.id===Number(copyButton.dataset.copy));copy(`${p.hakka}\n${p.roman}\n${p.mandarin}`);}
+    if(copyButton){const p=state.phrases.find(x=>x.id===Number(copyButton.dataset.copy));const g=languageGuide[p.hakka]||[];copy(`${p.hakka}\n客語拼音：${p.roman}\n華語：${p.mandarin}\nEnglish：${g[0]}\n日本語：${g[1]}（羅馬字近似：${g[2]}）\n한국어：${g[3]}（羅馬字近似：${g[4]}）\n客語 IPA（近似）：${g[5]}\n漢語拼音：${g[6]}\n注音：${g[7]}\n華語 IPA（近似）：${g[8]}`);}
     if(addButton){state.selected.add(Number(addButton.dataset.add));renderSelected();toast('詞彙已帶入創作工作室');}
   });
   $('#inspiration-form').addEventListener('submit',e=>{e.preventDefault();generate();});
